@@ -1,56 +1,64 @@
+"use client";
+
 import Image from 'next/image'
+import { useState } from 'react'
 import Link from 'next/link'
 
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-950">
-      <nav className="w-full sticky top-0 z-50 bg-white border-b border-slate-200 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          
-          {/* LOGO */}
-          <div className="flex items-center gap-2">
-            <Link href="/">
-            <span className="text-xl tracking-wide font-bold text-[#FE75B0]">
-              SISTECH CAFE
-            </span>
-            </Link>
-          </div>
+    <div className=" relative min-h-screen flex flex-col bg-white text-slate-950">
 
-          {/* MENU */}
-          <div className="flex items-center gap-6">
-            <Link 
-              href="/menu" 
-              className="font-semibold text-[#FE75B0]"
-            >
-              Menu
-            </Link>
+        <nav className="w-full sticky top-0 z-50 bg-white border-b border-slate-200 px-6 py-4">
+            <div className="max-w-7xl mx-auto flex justify-between items-center relative">
+              
+              {/* LOGO */}
+              <div className="flex items-center gap-2">
+                <Link href="/">
+                <span className="text-xl tracking-wide font-bold text-[#FE75B0]">
+                  SISTECH CAFE
+                </span>
+                </Link>
+              </div>
 
-            <Link 
-              href="/about" 
-              className="font-semibold text-slate-600 hover:text-[#FE75B0] transition"
-            >
-              About
-            </Link>
-            
-            <Link 
-              href="/promo" 
-              className="font-semibold text-slate-600 hover:text-[#FE75B0] transition"
-            >
-              Promo
-            </Link>
+                      <button 
+                onClick={() => setIsOpen(!isOpen)} 
+                className="block md:hidden text-slate-600 hover:text-[#FE75B0] focus:outline-none"
+              >
+                {isOpen ? (
+                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
 
-            {/* Login Button */}
-            <Link 
-              href="/login" 
-                className="bg-[#FE75B0] text-white text-sm font-medium px-4 py-2 rounded-lg hover:opacity-90 transition shadow-lg shadow-[#FE75B0]/20"
-            >
-              Login
-            </Link>
-
-          </div>
+                  <div className="hidden md:flex items-center gap-6">
+              <Link href="/menu" className="font-semibold text-slate-600 hover:text-[#FE75B0] transition">Menu</Link>
+              <Link href="/about" className="font-semibold text-slate-600 hover:text-[#FE75B0] transition">About</Link>
+              <Link href="/promo" className="font-semibold text-slate-600 hover:text-[#FE75B0] transition">Promo</Link>
+              <Link href="/login" className="bg-[#FE75B0] text-white text-sm font-medium px-4 py-2 rounded-lg hover:opacity-90 transition shadow-lg shadow-[#FE75B0]/20">
+                Login
+              </Link>
+            </div>
 
         </div>
+
+            {isOpen && (
+          <div className="md:hidden mt-4 pt-4 border-t border-slate-100 flex flex-col gap-4 bg-white">
+            <Link href="/menu" className="font-semibold text-slate-600 hover:text-[#FE75B0] py-1 transition">Menu</Link>
+            <Link href="/about" className="font-semibold text-slate-600 hover:text-[#FE75B0] py-1 transition">About</Link>
+            <Link href="/promo" className="font-semibold text-slate-600 hover:text-[#FE75B0] py-1 transition">Promo</Link>
+            <Link href="/login" className="bg-[#FE75B0] text-white text-sm font-medium px-4 py-2 rounded-lg text-center hover:opacity-90 transition">
+              Login
+            </Link>
+          </div>
+        )}
       </nav>
       
     {/* HERO SECTION */}
@@ -182,7 +190,7 @@ export default function Navbar() {
                   height={160}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+              </div> 
               <h3 className="font-bold text-[#FE75B0] flex items-center justify-center">Macarons</h3>
               <p className="text-xs text-slate-500 mt-1 flex items-center justify-center">Sweet treats for sweet tooth.</p>
             </div>
